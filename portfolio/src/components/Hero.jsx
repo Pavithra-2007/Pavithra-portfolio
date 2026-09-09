@@ -42,21 +42,6 @@ function SkeletonRunner() {
     const floaties = []
     let lastSnippet = 0
 
-    const makeSpiders = () => {
-      const W = canvas.width
-      return Array.from({ length: 6 }, (_, i) => ({
-        x: 60 + i * (W / 6) * 0.92 + Math.random() * 30,
-        ropeLen: 35 + Math.random() * 65,
-        swing: Math.random() * Math.PI * 2,
-        swingSpeed: 0.011 + Math.random() * 0.013,
-        swingAmp: 14 + Math.random() * 20,
-        dropped: 0, maxDrop: 0, dropping: false, dropSpeed: 0,
-        scale: 0.6 + Math.random() * 0.45,
-        legPhase: Math.random() * Math.PI * 2,
-      }))
-    }
-    let spiders = makeSpiders()
-
     const makeStars = () =>
       Array.from({ length: 20 }, () => ({
         x: Math.random() * canvas.width,
@@ -67,7 +52,6 @@ function SkeletonRunner() {
     let stars = makeStars()
 
     window.addEventListener('resize', () => {
-      spiders = makeSpiders()
       stars = makeStars()
     })
 
@@ -145,63 +129,6 @@ function SkeletonRunner() {
       ctx.restore()
     }
 
-    const drawSpider = (sp, t) => {
-      sp.swing += sp.swingSpeed
-      if (!sp.dropping && Math.random() < 0.003) {
-        sp.dropping = true; sp.dropSpeed = 1 + Math.random() * 1.5
-        sp.maxDrop = sp.ropeLen + 30 + Math.random() * 60
-      }
-      if (sp.dropping) {
-        sp.dropped += sp.dropSpeed
-        if (sp.dropped >= sp.maxDrop) {
-          sp.dropSpeed *= 0.9
-          if (sp.dropSpeed < 0.3) { sp.dropped = 0; sp.dropping = false; sp.dropSpeed = 0 }
-        }
-      }
-      const cx = sp.x + Math.sin(sp.swing) * sp.swingAmp
-      const rope = sp.ropeLen + sp.dropped
-      const sc = sp.scale
-      const lp = t * 0.08 + sp.legPhase
-      // thread
-      ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, rope - 10 * sc)
-      ctx.strokeStyle = C.web; ctx.lineWidth = 0.8; ctx.stroke()
-      ctx.beginPath(); ctx.moveTo(cx - 25, 0); ctx.lineTo(cx + 25, 0)
-      ctx.strokeStyle = C.web; ctx.lineWidth = 0.5; ctx.stroke()
-      ctx.save(); ctx.translate(cx, rope); ctx.scale(sc, sc)
-      // legs
-      ;[-0.4, -0.7, -1.0, -1.3].forEach((base, i) => {
-        const w = Math.sin(lp + i * 0.5) * 0.15
-        ;[-1, 1].forEach(side => {
-          const ang = side > 0 ? base + w : -Math.PI + base - w
-          const ex = side * 8 + Math.cos(ang) * 14, ey = 2 + Math.sin(ang) * 14
-          const sign = side > 0 ? 0.6 : -0.6
-          const fx = ex + Math.cos(ang + sign) * 10, fy = ey + Math.sin(ang + sign) * 10
-          ctx.beginPath(); ctx.moveTo(side * 8, 2); ctx.lineTo(ex, ey); ctx.lineTo(fx, fy)
-          ctx.strokeStyle = C.bone; ctx.lineWidth = 1.5; ctx.stroke()
-        })
-      })
-      // skull body
-      ctx.beginPath(); ctx.ellipse(0, 5, 10, 8, 0, 0, Math.PI * 2)
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = C.bone; ctx.lineWidth = 1.5; ctx.stroke()
-      // skull head
-      ctx.beginPath(); ctx.arc(0, -3, 9, 0, Math.PI * 2)
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = C.bone; ctx.lineWidth = 1.5; ctx.stroke()
-      // eyes
-      ;[[-3.5, -4], [3.5, -4]].forEach(([ex, ey]) => {
-        ctx.beginPath(); ctx.arc(ex, ey, 2.5, 0, Math.PI * 2); ctx.fillStyle = C.bone; ctx.fill()
-      })
-      // nose
-      ctx.beginPath(); ctx.arc(0, -1, 1.2, 0, Math.PI * 2); ctx.fillStyle = C.bone; ctx.fill()
-      // teeth
-      ctx.beginPath(); ctx.moveTo(-4, 2); ctx.quadraticCurveTo(0, 5, 4, 2)
-      ctx.strokeStyle = C.bone; ctx.lineWidth = 1; ctx.stroke()
-      for (let i = -2; i <= 2; i++) {
-        ctx.beginPath(); ctx.moveTo(i * 1.6, 2.5); ctx.lineTo(i * 1.6, 4.5)
-        ctx.lineWidth = 1; ctx.stroke()
-      }
-      ctx.restore()
-    }
-
     let t = 0
     let rafId
 
@@ -258,7 +185,6 @@ function SkeletonRunner() {
         ctx.fillText(f.text, runner.x + f.x - 40, ground + f.y)
       }
 
-      spiders.forEach(sp => drawSpider(sp, t))
       drawSkeleton(runner.x, t)
 
       rafId = requestAnimationFrame(loop)
