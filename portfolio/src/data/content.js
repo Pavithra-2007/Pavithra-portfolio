@@ -85,7 +85,7 @@ export const education = [
     title: 'B.Tech, Information Technology',
     place: 'Kongu Engineering College',
     period: '2024 — 2028',
-    detail: 'CGPA 8.69',
+    detail: 'CGPA 8.73',
   },
   {
     title: 'Higher Secondary Education',
