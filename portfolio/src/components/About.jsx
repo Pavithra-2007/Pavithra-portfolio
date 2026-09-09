@@ -40,7 +40,7 @@ export default function About() {
                   <Languages size={14} strokeWidth={1.8} />
                   Currently learning
                 </div>
-                <p className="mt-2 text-[16px] font-semibold text-ink">Japanese</p>
+                <p className="mt-2 text-[16px] font-semibold text-ink">Japanese, Hindi</p>
               </div>
 
               <div className="rounded-2xl bg-white border border-line p-6">
