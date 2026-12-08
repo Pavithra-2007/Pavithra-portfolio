@@ -132,7 +132,7 @@ export const projects = [
   description:
     'An interactive visualization of the Quickselect algorithm that demonstrates how the median is found efficiently using the divide-and-conquer approach, with animated step-by-step execution and partitioning.',
   stack: ['HTML', 'CSS', 'JavaScript'],
-  github: 'https://github.com/Pavithra-2007',
+  github: 'https://github.com/Pavithra-2007/quicksort-algo',
   demo: 'https://median-finder-using-decrease-and-co.vercel.app/',
 },
   {
@@ -141,7 +141,7 @@ export const projects = [
     description:
       'A simulated ATM application demonstrating secure transaction flows, balance management, and PIN-based authentication logic.',
     stack: ['Java', 'OOP'],
-    github: 'https://github.com/Pavithra-2007',
+    github: 'https://github.com/Pavithra-2007/model-atm',
     demo: 'https://model-atm.vercel.app/',
   },
   {
@@ -163,7 +163,7 @@ export const certificates = [
   },
   {
     title: 'MATLAB Onramp',
-    image:'/matlab.png',
+    image:'/Screenshot 2026-06-22 142833.png',
     issuer: 'MATLAB',
     year: '2025',
   },
