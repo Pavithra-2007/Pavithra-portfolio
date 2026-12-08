@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:focus-visible {
+  outline: 3px solid #14B8A6;
+  outline-offset: 3px;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -12,8 +17,8 @@ body {
 }
 
 ::selection {
-  background-color: #2563EB;
-  color: #ffffff;
+  background-color: #CCFBF1;
+  color: #0F766E;
 }
 
 /* Thin, quiet scrollbar for horizontal galleries */

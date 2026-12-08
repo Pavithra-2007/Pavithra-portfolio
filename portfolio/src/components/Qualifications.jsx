@@ -20,7 +20,7 @@ export default function Qualifications() {
               <button
                 onClick={() => setTab('education')}
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors duration-300
-                  ${tab === 'education' ? 'bg-ink text-white' : 'text-ink/60'}`}
+                  ${tab === 'education' ? 'bg-accent text-white' : 'text-ink/60 hover:bg-accent-tint hover:text-accent'}`}
               >
                 <GraduationCap size={15} strokeWidth={1.8} />
                 Education
@@ -28,7 +28,7 @@ export default function Qualifications() {
               <button
                 onClick={() => setTab('experience')}
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors duration-300
-                  ${tab === 'experience' ? 'bg-ink text-white' : 'text-ink/60'}`}
+                  ${tab === 'experience' ? 'bg-accent text-white' : 'text-ink/60 hover:bg-accent-tint hover:text-accent'}`}
               >
                 <Briefcase size={15} strokeWidth={1.8} />
                 Experience

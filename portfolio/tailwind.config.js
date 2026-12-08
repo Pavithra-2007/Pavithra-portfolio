@@ -6,15 +6,16 @@ export default {
       colors: {
         ink: '#111111',
         paper: '#FFFFFF',
-        mist: '#FAFAFA',
+        mist: '#F8FAFC',
         line: '#E7E7E7',
         slate: {
           DEFAULT: '#6B6B6B',
         },
         accent: {
-          DEFAULT: '#2563EB',
-          dark: '#1D4ED8',
-          tint: '#EFF4FE',
+          DEFAULT: '#0F766E',
+          dark: '#0F766E',
+          tint: '#CCFBF1',
+          secondary: '#14B8A6',
         },
       },
       fontFamily: {

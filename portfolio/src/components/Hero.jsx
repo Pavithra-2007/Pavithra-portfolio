@@ -24,11 +24,11 @@ function SkeletonRunner() {
     window.addEventListener('resize', resize)
 
     const C = {
-      bone: '#3a3a5c',
-      screen: '#a8f0c8',
-      purple: '#534AB7',
-      purpleDark: '#3C3489',
-      web: 'rgba(83,74,183,0.15)',
+      bone: '#111111',
+      screen: '#CCFBF1',
+      purple: '#0F766E',
+      purpleDark: '#14B8A6',
+      web: 'rgba(15,118,110,0.15)',
     }
 
     const runner = { x: -80, speed: 2.2 }
@@ -155,17 +155,17 @@ function SkeletonRunner() {
       stars.forEach(s => {
         const tw = Math.sin(t * 0.04 + s.x) * 0.1
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(83,74,183,${s.op + tw})`; ctx.fill()
+        ctx.fillStyle = `rgba(15,118,110,${s.op + tw})`; ctx.fill()
       })
 
       // ground dashes
-      ctx.strokeStyle = 'rgba(83,74,183,0.1)'; ctx.lineWidth = 1.5
+      ctx.strokeStyle = 'rgba(15,118,110,0.1)'; ctx.lineWidth = 1.5
       ctx.setLineDash([6, 4])
       ctx.beginPath(); ctx.moveTo(0, ground + 2); ctx.lineTo(W, ground + 2); ctx.stroke()
       ctx.setLineDash([])
       for (let gx = ((t * runner.speed * 2) % 80); gx < W; gx += 80) {
         ctx.beginPath(); ctx.moveTo(gx, ground + 2); ctx.lineTo(gx - 10, ground + 12)
-        ctx.strokeStyle = 'rgba(83,74,183,0.07)'; ctx.lineWidth = 1; ctx.stroke()
+        ctx.strokeStyle = 'rgba(15,118,110,0.07)'; ctx.lineWidth = 1; ctx.stroke()
       }
 
       // speed lines
@@ -173,7 +173,7 @@ function SkeletonRunner() {
         const ly = ground - 28 - i * 16 - Math.sin(t * 0.1 + i) * 4
         ctx.beginPath()
         ctx.moveTo(runner.x - 45 - i * 4, ly); ctx.lineTo(runner.x - 65 - i * 10, ly)
-        ctx.strokeStyle = `rgba(83,74,183,${0.12 - i * 0.02})`; ctx.lineWidth = 1; ctx.stroke()
+        ctx.strokeStyle = `rgba(15,118,110,${0.12 - i * 0.02})`; ctx.lineWidth = 1; ctx.stroke()
       }
 
       // floaties
@@ -181,7 +181,7 @@ function SkeletonRunner() {
         const f = floaties[i]; f.y += f.vy; f.life -= 0.007
         if (f.life <= 0) { floaties.splice(i, 1); continue }
         ctx.font = 'bold 11px monospace'
-        ctx.fillStyle = `rgba(83,74,183,${f.life * 0.8})`
+        ctx.fillStyle = `rgba(15,118,110,${f.life * 0.8})`
         ctx.fillText(f.text, runner.x + f.x - 40, ground + f.y)
       }
 
@@ -359,7 +359,7 @@ export default function Hero() {
               className="relative h-[280px] w-[280px] md:h-[360px] md:w-[360px] transition-transform duration-300 ease-out will-change-transform"
               style={{
                 borderRadius: '38% 62% 63% 37% / 41% 44% 56% 59%',
-                background: 'linear-gradient(155deg, #F4F6FB 0%, #FAFAFA 60%)',
+                background: 'linear-gradient(155deg, #F8FAFC 0%, #FFFFFF 60%)',
                 boxShadow: '0 30px 60px -15px rgba(17,17,17,0.18), 0 0 0 1px rgba(17,17,17,0.04)',
               }}
             >
@@ -378,7 +378,7 @@ export default function Hero() {
               {/* Accent Button */}
               <a
                 href="#about"
-                className="absolute -bottom-3 -right-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent shadow-[0_12px_30px_-8px_rgba(37,99,235,0.55)] transition-transform hover:scale-110"
+                className="absolute -bottom-3 -right-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent shadow-[0_12px_30px_-8px_rgba(15,118,110,0.35)] transition-transform hover:scale-110"
                 style={{ transform: 'rotate(-8deg)' }}
               >
                 <div
@@ -395,7 +395,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="hidden md:flex animate-bounce absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-10 items-center justify-center rounded-full border border-line text-slate transition-colors hover:border-ink hover:text-ink"
+        className="hidden md:flex animate-bounce absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-10 items-center justify-center rounded-full border border-line text-slate transition-colors hover:border-accent-secondary hover:text-accent"
       >
         <ArrowDown size={16} strokeWidth={1.8} />
       </a>

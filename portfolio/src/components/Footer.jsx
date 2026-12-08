@@ -26,7 +26,7 @@ export default function Footer() {
                 <li key={label}>
                   <a
                     href={`#${label.toLowerCase()}`}
-                    className="text-[14.5px] text-slate transition-colors hover:text-ink"
+                    className="text-[14.5px] text-slate transition-colors hover:text-accent"
                   >
                     {label}
                   </a>
@@ -52,7 +52,7 @@ export default function Footer() {
           </p>
           <button
             onClick={scrollTop}
-            className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink/70 transition-colors hover:border-ink hover:text-ink"
+            className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink/70 transition-colors hover:border-accent-secondary hover:bg-accent-tint hover:text-accent"
           >
             Back to top
             <ArrowUp size={14} strokeWidth={1.8} />
@@ -70,7 +70,7 @@ function FooterLink({ icon: Icon, label, href }) {
         href={href}
         target={href.startsWith('http') ? '_blank' : undefined}
         rel="noreferrer"
-        className="flex items-center gap-2 text-[14.5px] text-slate transition-colors hover:text-ink"
+        className="flex items-center gap-2 text-[14.5px] text-slate transition-colors hover:text-accent"
       >
         <Icon size={14} strokeWidth={1.8} />
         {label}

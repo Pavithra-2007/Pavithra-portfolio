@@ -69,7 +69,7 @@ export default function Nav() {
               </span>
               <span
                 className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300
-                  ${isActive ? 'bg-accent text-white' : 'text-slate group-hover:bg-mist group-hover:text-ink'}`}
+                  ${isActive ? 'bg-accent text-white' : 'text-slate group-hover:bg-accent-tint group-hover:text-accent'}`}
               >
                 <Icon size={17} strokeWidth={1.8} />
               </span>

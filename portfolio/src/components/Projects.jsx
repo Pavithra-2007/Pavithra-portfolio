@@ -24,7 +24,7 @@ export default function Projects() {
                 >
                   {/* IMAGE (replaced block) */}
                   <div style={{ direction: "ltr" }} className="group relative">
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-lg bg-white">
+                    <div className="overflow-hidden rounded-2xl border border-line shadow-lg bg-white">
                       <img
                         src={project.image}
                         alt={project.title}
@@ -63,7 +63,7 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[13.5px] font-semibold text-ink transition-colors hover:border-ink hover:bg-mist"
+                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-[13.5px] font-semibold text-ink transition-colors hover:border-accent-secondary hover:bg-accent-tint hover:text-accent"
                       >
                         <Github size={15} strokeWidth={1.8} />
                         GitHub
@@ -74,7 +74,7 @@ export default function Projects() {
                           href={project.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-accent"
+                          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-accent-secondary hover:text-ink"
                         >
                           Live Demo
                           <ArrowUpRight size={15} strokeWidth={2} />

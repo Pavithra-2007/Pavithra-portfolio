@@ -57,8 +57,8 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5
-                           text-[14.5px] font-semibold text-white transition-colors hover:bg-accent"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5
+                           text-[14.5px] font-semibold text-white transition-colors hover:bg-accent-secondary hover:text-ink"
               >
                 {status === 'sent' ? 'Message sent ✓' : 'Send Message'}
                 {status !== 'sent' && <Send size={15} strokeWidth={2} />}
@@ -73,8 +73,8 @@ export default function Contact() {
 
 function ContactRow({ icon: Icon, label, value, href }) {
   const content = (
-    <div className="flex items-center gap-4 rounded-2xl bg-white border border-line p-5 transition-colors hover:border-accent">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist text-ink">
+    <div className="flex items-center gap-4 rounded-2xl bg-white border border-line p-5 transition-colors hover:border-accent-secondary">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
         <Icon size={17} strokeWidth={1.8} />
       </span>
       <div>

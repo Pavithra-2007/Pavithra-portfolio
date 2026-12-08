@@ -24,7 +24,7 @@ export default function Skills() {
                     group
                     rounded-2xl
                     border
-                    border-gray-200
+                    border-line
                     bg-white
                     p-6
                     flex
@@ -35,7 +35,7 @@ export default function Skills() {
                     transition-all
                     duration-300
                     hover:-translate-y-2
-                    hover:border-blue-600
+                    hover:border-accent-secondary
                     hover:shadow-xl
                   "
                 >
@@ -47,10 +47,10 @@ export default function Skills() {
                       items-center
                       justify-center
                       rounded-xl
-                      bg-gray-100
+                      bg-mist
                       transition-all
                       duration-300
-                      group-hover:bg-blue-50
+                      group-hover:bg-accent-tint
                       group-hover:scale-110
                     "
                   >
@@ -60,7 +60,7 @@ export default function Skills() {
 />
                   </div>
 
-                  <h3 className="text-sm font-semibold text-gray-800">
+                  <h3 className="text-sm font-semibold text-ink">
                     {skill.name}
                   </h3>
                 </div>
