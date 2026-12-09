@@ -1,15 +1,92 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { MapPin, Mail, Github, Linkedin, Code2, Send } from 'lucide-react'
 import Reveal from './Reveal'
 import { profile } from '../data/content'
 
 export default function Contact() {
-  const [status, setStatus] = useState('idle') // idle | sent
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+  const submissionInProgress = useRef(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Hook this up to your email service of choice (Formspree, EmailJS, etc.)
-    setStatus('sent')
+    if (submissionInProgress.current) return
+
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim()
+    let endpointUrl
+    try {
+      endpointUrl = endpoint ? new URL(endpoint) : null
+    } catch {
+      endpointUrl = null
+    }
+
+    if (
+      !endpointUrl ||
+      endpointUrl.origin !== 'https://formspree.io' ||
+      !/^\/f\/[A-Za-z0-9]+$/.test(endpointUrl.pathname) ||
+      endpointUrl.pathname.includes('YOUR_FORM_ID')
+    ) {
+      console.error('Contact form is not configured. Set VITE_FORMSPREE_ENDPOINT to your Formspree form endpoint.')
+      setStatus('error')
+      return
+    }
+
+    const form = e.currentTarget
+    const value = (id) => form.querySelector(`#${id}`)?.value.trim() ?? ''
+    const payload = {
+      name: value('name'),
+      email: value('email'),
+      subject: value('subject'),
+      message: value('message'),
+      _gotcha: form.querySelector('[name="_gotcha"]')?.value ?? '',
+    }
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000)
+
+    submissionInProgress.current = true
+    setStatus('sending')
+
+    try {
+      const response = await fetch(endpointUrl.toString(), {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      })
+
+      let result = null
+      try {
+        result = await response.json()
+      } catch {
+        // The HTTP status remains authoritative when the provider omits a JSON body.
+      }
+
+      const providerErrors = Array.isArray(result?.errors) ? result.errors : []
+      if (!response.ok || providerErrors.length > 0) {
+        console.warn('Formspree rejected the contact submission.', {
+          status: response.status,
+          errorCount: providerErrors.length,
+        })
+        setStatus('error')
+        return
+      }
+
+      setStatus('sent')
+      form.reset()
+    } catch (error) {
+      console.error(
+        error?.name === 'AbortError'
+          ? 'Formspree contact submission timed out.'
+          : 'Formspree contact submission failed due to a network error.',
+        { errorName: error?.name ?? 'Error' }
+      )
+      setStatus('error')
+    } finally {
+      window.clearTimeout(timeoutId)
+      submissionInProgress.current = false
+    }
   }
 
   return (
@@ -55,13 +132,21 @@ export default function Contact() {
                              placeholder:text-slate/70 outline-none transition-colors focus:border-accent focus:bg-white"
                 />
               </div>
+              <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5
                            text-[14.5px] font-semibold text-white transition-colors hover:bg-accent-secondary hover:text-ink"
               >
-                {status === 'sent' ? 'Message sent ✓' : 'Send Message'}
-                {status !== 'sent' && <Send size={15} strokeWidth={2} />}
+                {status === 'sending'
+                  ? 'Sending...'
+                  : status === 'sent'
+                    ? 'Message sent ✓'
+                    : status === 'error'
+                      ? 'Send failed. Try again.'
+                      : 'Send Message'}
+                {status === 'idle' && <Send size={15} strokeWidth={2} />}
               </button>
             </form>
           </Reveal>
