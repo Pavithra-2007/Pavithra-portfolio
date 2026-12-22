@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ArrowUp } from 'lucide-react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -48,12 +47,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      {progress > 0.12 && <button
-        type="button"
-        aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
-        className="fixed bottom-24 right-5 z-40 grid h-11 w-11 place-items-center rounded-full border border-white/80 bg-accent text-white shadow-lg shadow-accent/20 transition hover:-translate-y-1 hover:bg-accent-secondary hover:text-ink md:bottom-7 md:right-7"
-      ><ArrowUp size={17} /></button>}
     </div>
   )
 }

@@ -1,8 +1,8 @@
 export default function SectionHeading({ eyebrow, title, align = 'left' }) {
   return (
-    <div className={align === 'center' ? 'text-center' : 'text-left'}>
+    <div className={`section-heading ${align === 'center' ? 'text-center' : 'text-left'}`}>
       {eyebrow && (
-        <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-accent mb-3">
+        <p className="eyebrow">
           {eyebrow}
         </p>
       )}

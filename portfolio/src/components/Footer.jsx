@@ -1,4 +1,4 @@
-import { Github, Linkedin, Code2, Mail, ArrowUp } from 'lucide-react'
+import { Github, Linkedin, Code2, Mail } from 'lucide-react'
 import { profile } from '../data/content'
 
 const year = new Date().getFullYear()
@@ -7,26 +7,26 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
   return (
-    <footer className="relative border-t border-line bg-white/40">
-      <div className="mx-auto max-w-6xl px-6 md:px-10 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12">
+    <footer className="footer-shell relative">
+      <div className="mx-auto max-w-6xl px-6 pb-24 pt-10 md:px-10 md:pb-8 md:pt-12">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-[1.5fr_0.8fr_1fr] sm:gap-8">
           <div>
-            <p className="font-display text-xl font-bold tracking-tight text-ink">Pavithra</p>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate max-w-xs">
-              Building meaningful digital experiences through code.
+            <p className="font-display text-3xl font-bold tracking-tight text-[#F7F5EF]">{profile.name}</p>
+            <p className="mt-2 max-w-sm text-[14.5px] leading-relaxed text-[#C4DAD4]">
+              Full stack developer focused on intuitive, scalable applications.
             </p>
           </div>
 
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wide text-ink/60">
+            <p className="footer-heading text-[13px] font-semibold uppercase tracking-wide">
               Quick Links
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2">
               {['About', 'Skills', 'Projects', 'Contact'].map((label) => (
                 <li key={label}>
                   <a
                     href={`#${label.toLowerCase()}`}
-                    className="text-[14.5px] text-slate transition-colors hover:text-accent"
+                    className="footer-link text-[14.5px]"
                   >
                     {label}
                   </a>
@@ -36,8 +36,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wide text-ink/60">Connect</p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="footer-heading text-[13px] font-semibold uppercase tracking-wide">Connect</p>
+            <ul className="mt-3 space-y-2">
               <FooterLink icon={Github} label="GitHub" href={profile.github} />
               <FooterLink icon={Linkedin} label="LinkedIn" href={profile.linkedin} />
               <FooterLink icon={Code2} label="LeetCode" href={profile.leetcode} />
@@ -46,17 +46,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-line pt-7">
-          <p className="text-[13px] text-slate">
+        <div className="footer-divider mt-8 flex flex-col items-start justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
+          <p className="text-[13px] text-[#C4DAD4]">
             © {year} {profile.name}. Made with React.
           </p>
-          <button
-            onClick={scrollTop}
-            className="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[13px] font-medium text-ink/70 transition-colors hover:border-accent-secondary hover:bg-accent-tint hover:text-accent"
+          <a
+            href="#home"
+            onClick={(event) => { event.preventDefault(); scrollTop() }}
+            className="footer-top text-[14px] font-medium"
           >
             Back to top
-            <ArrowUp size={14} strokeWidth={1.8} />
-          </button>
+          </a>
         </div>
       </div>
     </footer>
@@ -70,9 +70,11 @@ function FooterLink({ icon: Icon, label, href }) {
         href={href}
         target={href.startsWith('http') ? '_blank' : undefined}
         rel="noreferrer"
-        className="flex items-center gap-2 text-[14.5px] text-slate transition-colors hover:text-accent"
+        className="footer-link flex items-center gap-2 text-[14.5px]"
       >
-        <Icon size={14} strokeWidth={1.8} />
+        <span className="footer-social-icon grid h-7 w-7 place-items-center rounded-lg" aria-hidden="true">
+          <Icon size={15} strokeWidth={1.8} />
+        </span>
         {label}
       </a>
     </li>

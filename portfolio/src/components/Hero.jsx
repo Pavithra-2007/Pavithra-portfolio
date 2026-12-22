@@ -241,7 +241,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="hero-shell relative min-h-screen flex items-center pt-28 pb-16 md:pt-0 overflow-hidden"
+      className="hero-shell relative flex items-center overflow-hidden"
     >
       {/* ── Skeleton Runner background canvas ── */}
       <SkeletonRunner />
@@ -252,43 +252,43 @@ export default function Hero() {
         <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-14 md:gap-8 items-center">
+      <div className="hero-layout relative z-10 mx-auto grid w-full items-center">
         {/* Left Side */}
-        <div className="order-2 md:order-1">
-          <p className="opacity-0 animate-fadeUp text-[13px] font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-            <span className="mr-2 inline-block h-px w-8 align-middle bg-accent" />Hello, I’m
+        <div className="hero-copy order-2 md:order-1">
+          <p className="hero-greeting opacity-0 animate-fadeUp text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">
+            Hello, I’m
           </p>
 
-          <h1 className="opacity-0 animate-fadeUp [animation-delay:90ms] font-display text-[clamp(40px,7vw,76px)] font-extrabold leading-[1.02] tracking-tight text-ink">
+          <h1 className="hero-name opacity-0 animate-fadeUp [animation-delay:90ms] font-display font-bold text-ink">
             {profile.name}
           </h1>
 
           {/* Internship Badge */}
-          <div className="opacity-0 animate-fadeUp mb-5 mt-5">
+          <div className="hero-availability opacity-0 animate-fadeUp">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-accent shadow-sm">
               <span className="h-2 w-2 rounded-full bg-accent-secondary animate-pulse" />
               Open to Internships
             </span>
           </div>
 
-          <div className="opacity-0 animate-fadeUp [animation-delay:180ms] mt-5 min-h-[3.5rem] max-w-xl">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate">Building with curiosity and care</p>
-            <p className="mt-1 font-display text-[clamp(22px,3vw,34px)] font-semibold leading-tight tracking-tight text-accent">
+          <div className="hero-role opacity-0 animate-fadeUp [animation-delay:180ms]">
+            <p className="text-[13px] font-medium tracking-[0.02em] text-slate">Building with curiosity and care</p>
+            <p className="mt-1 font-display text-[clamp(21px,2.1vw,28px)] font-semibold leading-tight tracking-tight text-accent">
               <span key={roleIndex} className="role-swap">{roles[roleIndex]}</span>
               <span className="ml-1 text-accent-secondary" aria-hidden="true">.</span>
             </p>
           </div>
 
-          <p className="opacity-0 animate-fadeUp [animation-delay:220ms] mt-3 text-[clamp(16px,1.8vw,19px)] font-medium text-ink/80 max-w-lg">
+          <p className="hero-headline opacity-0 animate-fadeUp [animation-delay:220ms] font-medium text-ink/80">
             {profile.headline}
           </p>
 
-          <p className="opacity-0 animate-fadeUp [animation-delay:260ms] mt-4 text-[15px] leading-relaxed text-slate max-w-md">
+          <p className="hero-description opacity-0 animate-fadeUp [animation-delay:260ms] text-slate">
             {profile.bio[0]}
           </p>
 
           {/* Buttons */}
-          <div className="opacity-0 animate-fadeUp [animation-delay:340ms] mt-9 flex flex-wrap items-center gap-3">
+          <div className="hero-actions opacity-0 animate-fadeUp [animation-delay:340ms] flex flex-wrap items-center gap-2.5">
             <a
               href={profile.resumeUrl}
               download
@@ -300,7 +300,7 @@ export default function Hero() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-6 py-3.5 text-[14px] font-semibold text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-white"
+              className="glass-float inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-[14px] font-semibold text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-white"
             >
               View Projects
             </a>
@@ -317,24 +317,24 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
-              className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/60 text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-accent-tint hover:text-accent"
+              className="glass-float ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full border text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-accent-tint hover:text-accent"
             >
               <Github size={18} strokeWidth={1.8} />
             </a>
           </div>
 
           {/* Stats */}
-          <div className="mt-10 flex flex-wrap gap-0 overflow-hidden rounded-2xl border border-line/80 bg-white/60 shadow-sm">
+          <div className="hero-stats glass-panel flex gap-0 overflow-hidden rounded-2xl">
             {[['4+', 'Projects'], ['300+', 'Problems Solved'], ['3+', 'Tech Stacks']].map(([n, l]) => (
-              <div key={l} className="min-w-[112px] flex-1 border-r border-line/70 px-4 py-4 last:border-r-0 sm:px-5">
-                <p className="font-display text-2xl font-bold tracking-tight text-accent">{n}</p>
+              <div key={l} className="min-w-0 flex-1 border-r border-line/70 px-3 py-2.5 last:border-r-0 sm:px-4">
+                <p className="font-display text-xl font-bold leading-tight tracking-tight text-accent">{n}</p>
                 <p className="mt-0.5 text-xs text-slate">{l}</p>
               </div>
             ))}
           </div>
 
           {/* Learning Chips */}
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="hero-tags flex flex-wrap gap-2">
             {['React', 'Java', 'Oracle SQL'].map(tag => (
             <span key={tag} className="rounded-full border border-line/80 bg-white/60 px-3 py-1 text-xs font-medium text-ink/70">
                 {tag}
@@ -346,22 +346,22 @@ export default function Hero() {
         {/* Right Side */}
         <div className="order-1 md:order-2 flex justify-center md:justify-end">
           <div
-            className="relative animate-float"
+            className="hero-portrait relative animate-float"
             style={{ perspective: '900px' }}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
             {/* Floating Tech Icons */}
-            <div className="tech-float absolute -top-4 left-10 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
+            <div className="tech-float glass-float absolute -top-4 left-10 z-20 rounded-2xl border p-3.5">
               <FaReact size={22} />
             </div>
-            <div className="tech-float [animation-delay:500ms] absolute top-24 -left-6 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
+            <div className="tech-float glass-float [animation-delay:500ms] absolute top-24 -left-6 z-20 rounded-2xl border p-3.5">
               <FaJava size={22} />
             </div>
-            <div className="tech-float [animation-delay:900ms] absolute bottom-16 -left-8 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
+            <div className="tech-float glass-float [animation-delay:900ms] absolute bottom-16 -left-8 z-20 rounded-2xl border p-3.5">
               <FaJsSquare size={22} />
             </div>
-            <div className="tech-float [animation-delay:1300ms] absolute top-20 -right-6 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
+            <div className="tech-float glass-float [animation-delay:1300ms] absolute top-20 -right-6 z-20 rounded-2xl border p-3.5">
               <FaGithub size={22} />
             </div>
 
@@ -370,7 +370,7 @@ export default function Hero() {
 
             <div
               ref={frameRef}
-              className="relative h-[280px] w-[280px] md:h-[360px] md:w-[360px] transition-transform duration-300 ease-out will-change-transform"
+              className="hero-frame relative transition-transform duration-300 ease-out will-change-transform"
               style={{
                 borderRadius: '38% 62% 63% 37% / 41% 44% 56% 59%',
                 background: 'linear-gradient(145deg, #CCFBF1 0%, #FFFFFF 54%, #E9F4EE 100%)',
@@ -392,6 +392,7 @@ export default function Hero() {
               {/* Accent Button */}
               <a
                 href="#about"
+                aria-label="Explore my journey"
                 className="absolute -bottom-3 -right-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent shadow-[0_12px_30px_-8px_rgba(15,118,110,0.35)] transition-transform hover:scale-110"
                 style={{ transform: 'rotate(-8deg)' }}
               >

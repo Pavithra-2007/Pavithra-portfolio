@@ -13,7 +13,7 @@ export default function About() {
 
         <div className="mt-12 grid grid-cols-1 items-start gap-8 md:grid-cols-[1.25fr_1fr] md:gap-12">
           <Reveal delay={100}>
-            <div className="surface-card p-7 text-[16px] leading-[1.85] text-ink/80 md:p-9">
+            <div className="surface-card p-7 text-[16px] leading-[1.75] text-ink/80 md:p-9">
               <p className="mb-5 font-display text-2xl font-semibold leading-snug tracking-tight text-ink md:text-3xl">
                 A thoughtful builder, always learning.
               </p>

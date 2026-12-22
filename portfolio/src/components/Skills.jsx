@@ -19,7 +19,7 @@ export default function Skills() {
           { title: 'Tools & platforms', names: ['Oracle', 'GitHub', 'Vercel', 'Canva'] },
         ].map((group) => (
         <div key={group.title} className="mt-10 first:mt-12">
-          <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold text-ink/75"><span className="h-px w-7 bg-accent-secondary" />{group.title}</h3>
+          <h3 className="mb-4 flex items-center gap-3 text-[15px] font-medium text-ink/80"><span className="h-2 w-2 rounded-full bg-accent-secondary" aria-hidden="true" />{group.title}</h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {skills.filter((skill) => group.names.includes(skill.name)).map((skill, i) => {
             const Icon = skill.icon;
@@ -29,7 +29,7 @@ export default function Skills() {
                 <div
                   className="
                     group
-                    surface-card interactive-card
+                    surface-card skill-card interactive-card
                     p-5 sm:p-6
                     flex
                     flex-col

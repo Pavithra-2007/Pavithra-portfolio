@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { MapPin, Mail, Github, Linkedin, Code2, Send } from 'lucide-react'
 import Reveal from './Reveal'
 import { profile } from '../data/content'
+import SectionHeading from './SectionHeading'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -90,20 +91,18 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="section-wash py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <section id="contact" className="contact-section py-12 md:py-16">
+      <div className="mx-auto max-w-5xl px-6 md:px-10">
         <Reveal>
-          <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-accent mb-3">
-            Get in touch
-          </p>
-          <h2 className="font-display text-[clamp(30px,5vw,52px)] font-semibold tracking-tight text-ink max-w-xl leading-[1.08]">
-            Have an idea? Let's make it happen.
-          </h2>
+          <div className="contact-heading max-w-xl">
+            <SectionHeading eyebrow="Get in touch" title="Have an idea? Let's make it happen." />
+            <p className="mt-2 text-[15px] leading-relaxed text-slate">Reach out by email or send a message using the form.</p>
+          </div>
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 items-start gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
+        <div className="mt-6 grid grid-cols-1 items-start gap-5 md:grid-cols-[0.9fr_1.1fr] md:gap-7">
           <Reveal delay={100}>
-            <div className="space-y-5">
+            <div className="space-y-2.5">
               <ContactRow icon={MapPin} label="Location" value={profile.location} />
               <ContactRow icon={Mail} label="Email" value={profile.email} href={`mailto:${profile.email}`} />
               <ContactRow icon={Github} label="GitHub" value="Pavithra-2007" href={profile.github} />
@@ -113,30 +112,31 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={180}>
-            <form onSubmit={handleSubmit} className="surface-card space-y-5 p-6 md:p-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onSubmit={handleSubmit} className="surface-card contact-panel relative grid gap-3.5 p-5 md:p-6">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <Field label="Name" id="name" placeholder="Your name" />
                 <Field label="Email" id="email" type="email" placeholder="you@example.com" />
               </div>
               <Field label="Subject" id="subject" placeholder="What's this about?" />
               <div>
-                <label htmlFor="message" className="block text-[13px] font-medium text-ink/70 mb-2">
+                <label htmlFor="message" className="mb-1.5 block text-[13px] font-medium text-ink/70">
                   Message
                 </label>
                 <textarea
                   id="message"
-                  rows={5}
+                  rows={4}
                   required
                   placeholder="Tell me a little about your project or idea…"
-                  className="w-full rounded-xl border border-line bg-mist/40 px-4 py-3 text-[15px] text-ink
-                             placeholder:text-slate/70 outline-none transition-colors focus:border-accent focus:bg-white"
+                  className="contact-input block w-full resize-y rounded-xl border border-line bg-mist/40 px-3.5 py-2.5 text-[15px] text-ink
+                             placeholder:text-slate/70 transition-colors focus:border-accent focus:bg-white"
                 />
               </div>
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5
+                className="inline-flex w-full justify-center gap-2 rounded-full bg-accent px-6 py-2.5 sm:w-auto sm:justify-self-start
+                           items-center
                            text-[14.5px] font-semibold text-white transition-colors hover:bg-accent-secondary hover:text-ink"
               >
                 {status === 'sending'
@@ -148,7 +148,7 @@ export default function Contact() {
                       : 'Send Message'}
                 {status === 'idle' && <Send size={15} strokeWidth={2} />}
               </button>
-              <p role="status" aria-live="polite" className={`min-h-5 text-sm font-medium ${status === 'error' ? 'text-red-700' : status === 'sent' ? 'text-accent' : 'text-slate'}`}>
+              <p role="status" aria-live="polite" className={`${status === 'idle' ? 'sr-only' : 'text-sm font-medium'} ${status === 'error' ? 'text-red-700' : status === 'sent' ? 'text-accent' : 'text-slate'}`}>
                 {status === 'sent' ? 'Thanks for reaching out. Your message was sent.' : status === 'error' ? 'Your message could not be sent. Please try again.' : status === 'sending' ? 'Sending your message…' : ''}
               </p>
             </form>
@@ -161,18 +161,18 @@ export default function Contact() {
 
 function ContactRow({ icon: Icon, label, value, href }) {
   const content = (
-    <div className="interactive-card flex items-center gap-4 rounded-2xl border border-white bg-white/75 p-5 shadow-sm backdrop-blur">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-tint text-accent">
+    <div className="contact-info-card flex items-center gap-3 rounded-2xl border px-3.5 py-2.5">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
         <Icon size={17} strokeWidth={1.8} />
       </span>
-      <div>
-        <p className="text-[12.5px] font-medium uppercase tracking-wide text-slate">{label}</p>
-        <p className="text-[15px] font-semibold text-ink">{value}</p>
+      <div className="min-w-0">
+        <p className="text-[12.5px] font-medium uppercase tracking-wide text-accent-dark">{label}</p>
+        <p className="break-words text-[15px] font-semibold text-ink">{value}</p>
       </div>
     </div>
   )
   return href ? (
-    <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+    <a className="block rounded-2xl" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
       {content}
     </a>
   ) : (
@@ -183,7 +183,7 @@ function ContactRow({ icon: Icon, label, value, href }) {
 function Field({ label, id, type = 'text', placeholder }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[13px] font-medium text-ink/70 mb-2">
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-ink/70">
         {label}
       </label>
       <input
@@ -191,8 +191,8 @@ function Field({ label, id, type = 'text', placeholder }) {
         type={type}
         required
         placeholder={placeholder}
-        className="w-full rounded-xl border border-line bg-mist/55 px-4 py-3 text-[15px] text-ink transition-shadow focus:shadow-[0_0_0_4px_rgba(20,184,166,.10)]
-                   placeholder:text-slate/70 outline-none transition-colors focus:border-accent focus:bg-white"
+        className="contact-input block w-full rounded-xl border border-line bg-mist/55 px-3.5 py-2.5 text-[15px] text-ink
+                   placeholder:text-slate/70 transition-colors focus:border-accent focus:bg-white"
       />
     </div>
   )

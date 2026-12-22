@@ -5,28 +5,28 @@ import { projects } from '../data/content'
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <section id="projects" className="py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Reveal>
           <SectionHeading eyebrow="Selected Work" title="Featured projects." />
         </Reveal>
 
-        <div className="mt-12 grid gap-7 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-6">
           {projects.map((project, i) => {
             const featured = i === 0
 
             return (
-              <Reveal key={project.title} delay={80} className={featured ? 'lg:col-span-2' : ''}>
+              <Reveal key={project.title} delay={80} className={`h-full xl:col-span-2 ${i === projects.length - 1 && projects.length % 3 === 1 ? 'xl:col-start-3' : ''}`}>
                 <div
-                  className={`project-card surface-card interactive-card group h-full overflow-hidden ${featured ? 'lg:col-span-2 lg:grid lg:grid-cols-[1.08fr_.92fr]' : ''}`}
+                  className={`project-card surface-card group flex h-full flex-col overflow-hidden ${featured ? 'project-featured' : ''}`}
                 >
-                  <div className={`relative overflow-hidden bg-mist ${featured ? 'aspect-[16/9] lg:aspect-auto lg:min-h-[360px]' : 'aspect-[4/3]'}`}>
+                  <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-mist">
                     {project.image ? (
                       <img
                         src={project.image}
                         alt={project.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                       />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_70%_30%,rgba(20,184,166,.22),transparent_30%),linear-gradient(145deg,#e8f3ee,#f8faf7)]">
@@ -36,31 +36,31 @@ export default function Projects() {
                         </div>
                       </div>
                     )}
-                    <span className="absolute left-4 top-4 rounded-full border border-white/70 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent shadow-sm backdrop-blur">{String(i + 1).padStart(2, '0')} / 0{projects.length}</span>
+                    <span className="absolute left-3 top-3 rounded-full border border-white/70 bg-white/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-accent shadow-sm">{String(i + 1).padStart(2, '0')} / 0{projects.length}</span>
                   </div>
 
-                  <div className={`flex flex-col p-6 sm:p-8 ${featured ? 'justify-center lg:p-10' : ''}`}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent mb-3">Selected project</p>
-                    <h3 className="font-display text-2xl font-bold text-ink tracking-tight sm:text-[28px]">
+                  <div className="flex flex-1 flex-col p-5 md:p-6">
+                    <p className="mb-2 text-[12px] font-semibold tracking-[0.06em] text-accent">Selected project</p>
+                    <h3 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-3 max-w-lg text-[14.5px] leading-relaxed text-slate sm:text-[15px]">
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-slate">
                       {project.description}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-accent/10 bg-accent-tint/55 px-3 py-1 text-[12px] font-semibold text-accent"
+                          className="rounded-full border border-accent/10 bg-accent-tint/55 px-2.5 py-1 text-[12px] font-semibold text-accent"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-7 flex items-center gap-3">
+                    <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                       <a
                         href={project.github}
                         target="_blank"

@@ -47,48 +47,9 @@ export default function Nav() {
       {/* Desktop: floating vertical nav, right edge */}
       <nav
         aria-label="Section navigation"
-        className="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-50 flex-col gap-1.5
-                   rounded-full bg-white/90 backdrop-blur-md border border-line shadow-[0_8px_30px_rgba(0,0,0,0.08)]
-                   py-3 px-2"
-      >
-        {navItems.map((item) => {
-          const Icon = ICONS[item.icon]
-          const isActive = active === item.id
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={handleClick(item.id)}
-              aria-current={isActive ? 'location' : undefined}
-              className="group relative flex items-center justify-end rounded-full focus-visible:outline-none"
-            >
-              <span
-                className="mr-2 max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-medium text-ink
-                           opacity-0 transition-all duration-300 ease-out
-                           group-hover:max-w-[140px] group-hover:opacity-100 group-hover:mr-3"
-              >
-                {item.label}
-              </span>
-              <span
-                className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300
-                  ${isActive ? 'bg-accent text-white' : 'text-slate group-hover:bg-accent-tint group-hover:text-accent'}`}
-              >
-                <Icon size={17} strokeWidth={1.8} />
-              </span>
-              {isActive && (
-                <span className="absolute -right-1 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent" />
-              )}
-            </a>
-          )
-        })}
-      </nav>
-
-      {/* Mobile: floating bottom icon bar */}
-      <nav
-        aria-label="Section navigation"
-        className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5
-                   rounded-full bg-white/95 backdrop-blur-md border border-line shadow-[0_8px_30px_rgba(0,0,0,0.1)]
-                   px-1.5 py-1.5 max-w-[94vw] overflow-x-auto scroll-thin"
+        className="desktop-nav hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-50 w-11 flex-col items-center gap-1
+                   glass-nav rounded-full
+                   py-1.5 px-1"
       >
         {navItems.map((item) => {
           const Icon = ICONS[item.icon]
@@ -100,7 +61,39 @@ export default function Nav() {
               onClick={handleClick(item.id)}
               aria-label={item.label}
               aria-current={isActive ? 'location' : undefined}
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-0.5
+              className={`group relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-200
+                ${isActive ? 'bg-accent text-white' : 'text-slate hover:bg-accent hover:text-white focus-visible:bg-accent focus-visible:text-white'}`}
+            >
+              <span
+                aria-hidden="true"
+                className="nav-tooltip pointer-events-none absolute translate-x-1 whitespace-nowrap rounded-lg bg-accent px-3 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-md transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+              >
+                {item.label}
+              </span>
+              <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          )
+        })}
+      </nav>
+
+      {/* Mobile: floating bottom icon bar */}
+      <nav
+        aria-label="Section navigation"
+        className="mobile-nav md:hidden fixed left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5
+                   glass-nav rounded-full
+                   px-1 py-1 max-w-[96vw]"
+      >
+        {navItems.map((item) => {
+          const Icon = ICONS[item.icon]
+          const isActive = active === item.id
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={handleClick(item.id)}
+              aria-label={item.label}
+              aria-current={isActive ? 'location' : undefined}
+              className={`mobile-nav-link flex h-11 shrink-0 items-center justify-center rounded-full transition-colors duration-200
                 ${isActive ? 'bg-accent text-white' : 'text-slate'}`}
             >
               <Icon size={16} strokeWidth={1.8} />

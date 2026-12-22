@@ -32,18 +32,9 @@ export default function Certificates() {
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-ink/30" />
                 </div>
 
-                {/* HOVER OVERLAY */}
-                <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 
-                             opacity-0 transition-all duration-300 group-hover:opacity-100
-                             group-hover:bg-ink/55"
-                >
-                
-                </div>
-
                 {/* BOTTOM INFO */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-                    <p className="text-[14px] font-semibold text-white">
+                <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/70 bg-ink/75 p-3 backdrop-blur-sm">
+                  <p className="text-[14px] font-semibold leading-snug text-white">
                     {cert.title} · {cert.issuer}
                   </p>
                   <p className="text-[12.5px] text-white/80">
