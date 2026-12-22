@@ -193,19 +193,92 @@ body {
 }
 .footer-shell :focus-visible { outline-color: #65cfc0; }
 .footer-top {
-  color: #c4dad4;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-  text-decoration-color: rgba(196,218,212,.45);
-  transition: color .2s ease, text-decoration-color .2s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: .55rem 1.2rem;
+  border: 1px solid rgba(196,218,212,.3);
+  border-radius: 999px;
+  background: rgba(255,255,255,.07);
+  color: #f7f5ef;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 .footer-top:hover, .footer-top:focus-visible {
-  color: #a0ebdd;
-  text-decoration-color: currentColor;
+  color: #f7f5ef;
+  background: rgba(101,207,192,.18);
+  border-color: #65cfc0;
 }
 
 .skill-card {
   background: linear-gradient(145deg, rgba(255,255,255,.83), rgba(245,250,246,.7));
+}
+
+.achievement-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+}
+.achievement-track {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  align-self: stretch;
+}
+.achievement-track svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.achievement-track path {
+  fill: none;
+  stroke: #69b9ac;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.achievement-node {
+  position: absolute;
+  top: 50%;
+  left: 20%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #0f766e;
+  box-shadow: 0 0 0 3px #c7eee5;
+}
+.achievement-right .achievement-node { left: 80%; }
+.achievement-card {
+  grid-row: 1;
+  margin-block: .75rem;
+  padding: 1.4rem;
+  border-color: rgba(15,118,110,.14);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.achievement-left .achievement-card { grid-column: 1; }
+.achievement-right .achievement-card { grid-column: 3; }
+.achievement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 35px -24px rgba(15,118,110,.45);
+}
+@media (max-width: 767px) {
+  .achievement-step { grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
+  .achievement-track { grid-column: 1; }
+  .achievement-track svg { display: none; }
+  .achievement-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #69b9ac;
+    transform: translateX(-50%);
+  }
+  .achievement-step .achievement-node { left: 50%; }
+  .achievement-step .achievement-card { grid-column: 2; padding: 1.1rem; }
 }
 
 .contact-section {
@@ -214,6 +287,13 @@ body {
 }
 
 .contact-section .section-heading h2 { color: #115e59; }
+.contact-container {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid rgba(15,118,110,.15);
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(245,252,249,.58));
+  box-shadow: 0 20px 55px -38px rgba(15,83,73,.35), inset 0 1px 0 rgba(255,255,255,.9);
+}
 .contact-heading .section-heading h2 { margin-top: .4rem; }
 
 .contact-info-card {
@@ -302,7 +382,7 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .interactive-card:hover, .project-card:hover { transform: none; }
+  .interactive-card:hover, .project-card:hover, .achievement-card:hover { transform: none; }
   .tech-float, .animate-float, .animate-pulse-soft { animation: none !important; }
 }
 

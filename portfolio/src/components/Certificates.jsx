@@ -1,49 +1,78 @@
+import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { certificates } from '../data/content'
 
 export default function Certificates() {
+  const [expanded, setExpanded] = useState(false)
+  const [closing, setClosing] = useState(false)
+  const timer = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const toggle = () => {
+    if (closing) return
+    if (!expanded) {
+      setExpanded(true)
+      return
+    }
+    setClosing(true)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    timer.current = window.setTimeout(() => {
+      setExpanded(false)
+      setClosing(false)
+    }, reduced ? 0 : 220)
+  }
+
   return (
-    <section id="certificates" className="section-wash py-24 md:py-32">
+    <section id="certificates" className="section-wash py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading eyebrow="Recognition" title="Certificates." />
-            <p className="text-[13px] font-medium text-slate">Drag or scroll to browse <span className="text-accent">→</span></p>
-          </div>
+          <SectionHeading eyebrow="Recognition" title="Certificates." />
         </Reveal>
-
         <Reveal delay={100}>
-          <div className="mt-12 flex gap-6 overflow-x-auto scroll-thin pb-4 -mx-6 px-6 md:-mx-10 md:px-10 snap-x snap-mandatory">
-            {certificates.map((cert, i) => (
-              <div
-                key={i}
-                className="group relative shrink-0 snap-start w-[280px] md:w-[340px] aspect-[4/3] rounded-3xl
-                           overflow-hidden border border-white bg-white shadow-[0_18px_50px_-32px_rgba(15,52,48,.36)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          <div id="certificate-grid" className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {certificates.slice(0, expanded ? undefined : 3).map((cert, i) => (
+              <article
+                key={cert.url || cert.title}
+                className={`surface-card overflow-hidden transition-[opacity,transform,box-shadow] duration-200 hover:shadow-lg ${
+                  i >= 3 ? closing ? 'translate-y-2 opacity-0' : 'animate-fadeUp' : ''
+                }`}
               >
-                {/* IMAGE */}
-                <div className="absolute inset-0">
-                  {cert.image ? <img
-                    src={cert.image}
-                    alt={cert.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  /> : <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_70%_25%,rgba(20,184,166,.18),transparent_30%),linear-gradient(145deg,#eff5ef,#fff)]"><div className="rounded-2xl border border-white/90 bg-white/65 px-6 py-5 text-center shadow-lg backdrop-blur"><p className="text-xs font-semibold uppercase tracking-[.18em] text-accent">Certificate</p><p className="mt-2 max-w-[220px] font-display text-lg font-semibold text-ink">{cert.title}</p></div></div>}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-ink/30" />
+                <div className="flex aspect-[16/9] items-center justify-center bg-mist">
+                  {cert.image ? (
+                    <img src={cert.image} alt={cert.title} loading="lazy" className="h-full w-full object-contain" />
+                  ) : (
+                    <span className="rounded-xl border border-accent/15 bg-white/75 px-4 py-2 text-sm font-medium text-accent">
+                      Certificate
+                    </span>
+                  )}
                 </div>
-
-                {/* BOTTOM INFO */}
-                <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/70 bg-ink/75 p-3 backdrop-blur-sm">
-                  <p className="text-[14px] font-semibold leading-snug text-white">
-                    {cert.title} · {cert.issuer}
-                  </p>
-                  <p className="text-[12.5px] text-white/80">
-                    {cert.year}
-                  </p>
+                <div className="p-4">
+                  <h3 className="font-display text-lg font-semibold leading-snug text-ink">{cert.title}</h3>
+                  <p className="mt-1 text-sm text-slate">{[cert.issuer, cert.year].filter(Boolean).join(' · ')}</p>
+                  {cert.url && (
+                    <a href={cert.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-accent underline">
+                      View Certificate
+                    </a>
+                  )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
+          {certificates.length > 3 && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={toggle}
+                aria-expanded={expanded && !closing}
+                aria-controls="certificate-grid"
+                className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+              >
+                {expanded && !closing ? 'See Less' : 'See More'}
+              </button>
+            </div>
+          )}
         </Reveal>
       </div>
     </section>

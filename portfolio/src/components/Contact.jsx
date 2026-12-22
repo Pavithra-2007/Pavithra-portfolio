@@ -93,6 +93,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section py-12 md:py-16">
       <div className="mx-auto max-w-5xl px-6 md:px-10">
+        <div className="contact-container">
         <Reveal>
           <div className="contact-heading max-w-xl">
             <SectionHeading eyebrow="Get in touch" title="Have an idea? Let's make it happen." />
@@ -153,6 +154,7 @@ export default function Contact() {
               </p>
             </form>
           </Reveal>
+        </div>
         </div>
       </div>
     </section>

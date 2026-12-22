@@ -162,12 +162,6 @@ export const certificates = [
     year: '2026',
   },
   {
-    title: 'MATLAB Onramp',
-    image:'/Screenshot 2026-06-22 142833.png',
-    issuer: 'MATLAB',
-    year: '2025',
-  },
-  {
     title: 'Java Programming Certificate',
     issuer: 'Oracle',
     year: '2024',
@@ -176,6 +170,27 @@ export const certificates = [
     title: 'Web Development Certificate',
     issuer: 'freeCodeCamp',
     year: '2024',
+  },
+  {
+    title: 'MATLAB Onramp',
+    issuer: 'MathWorks',
+    year: '2025',
+    image: '/certificates/matlab-onramp.png',
+    url: '/certificates/matlab-onramp.pdf',
+  },
+  {
+    title: 'Calculations with Vectors and Matrices',
+    issuer: 'MathWorks',
+    year: '2025',
+    image: '/certificates/vectors-and-matrices.png',
+    url: '/certificates/vectors-and-matrices.pdf',
+  },
+  {
+    title: 'Simulink Onramp',
+    issuer: 'MathWorks',
+    year: '2025',
+    image: '/certificates/simulink-onramp.png',
+    url: '/certificates/simulink-onramp.pdf',
   },
 ]
 

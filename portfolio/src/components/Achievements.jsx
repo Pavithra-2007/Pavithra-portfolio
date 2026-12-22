@@ -5,18 +5,22 @@ import { achievements } from '../data/content'
 export default function Achievements() {
   return (
     <section id="achievements" className="py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-6 md:px-10">
+      <div className="mx-auto max-w-5xl px-6 md:px-10">
         <Reveal>
           <SectionHeading eyebrow="Milestones" title="Achievements & timeline." />
         </Reveal>
 
-        <div className="mt-16 relative">
-          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-line" />
-          <div className="flex flex-col gap-10">
+        <Reveal delay={70}>
+          <div className="achievement-timeline mt-10">
             {achievements.map((item, i) => (
-              <Reveal key={item.title} delay={i * 70}>
-              <div className="surface-card interactive-card relative ml-2 pl-10 p-5 sm:pl-12 sm:p-6">
-                  <span className="absolute -left-[7px] top-7 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-accent ring-4 ring-accent-tint" />
+              <div key={item.title} className={`achievement-step ${i % 2 ? 'achievement-right' : 'achievement-left'}`}>
+                <div className="achievement-track" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d={i % 2 ? 'M50 0 C50 22 80 22 80 50 S50 78 50 100' : 'M50 0 C50 22 20 22 20 50 S50 78 50 100'} />
+                  </svg>
+                  <span className="achievement-node" />
+                </div>
+                <div className="achievement-card surface-card">
                   <p className="text-[12px] font-semibold tracking-[0.04em] text-accent">
                     {item.year}
                   </p>
@@ -25,10 +29,10 @@ export default function Achievements() {
                     {item.detail}
                   </p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
