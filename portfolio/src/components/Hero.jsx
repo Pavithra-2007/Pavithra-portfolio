@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { ArrowDown, Github, Download } from 'lucide-react'
 import {
   FaReact,
@@ -14,14 +14,14 @@ function SkeletonRunner() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = canvas.getContext('2d')
 
     const resize = () => {
       canvas.width = canvas.offsetWidth
       canvas.height = canvas.offsetHeight
+      stars = makeStars()
     }
-    resize()
-    window.addEventListener('resize', resize)
 
     const C = {
       bone: '#111111',
@@ -50,10 +50,8 @@ function SkeletonRunner() {
         op: 0.1 + Math.random() * 0.2,
       }))
     let stars = makeStars()
-
-    window.addEventListener('resize', () => {
-      stars = makeStars()
-    })
+    resize()
+    window.addEventListener('resize', resize)
 
     const bone = (x1, y1, x2, y2) => {
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
@@ -216,10 +214,18 @@ function SkeletonRunner() {
 
 export default function Hero() {
   const frameRef = useRef(null)
+  const [roleIndex, setRoleIndex] = useState(0)
+  const roles = ['Full Stack Developer', 'Software Engineer', 'Problem Solver']
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => setRoleIndex((current) => (current + 1) % roles.length), 2800)
+    return () => window.clearInterval(timer)
+  }, [])
 
   const handleMouseMove = (e) => {
     const node = frameRef.current
-    if (!node || window.innerWidth < 768) return
+    if (!node || window.innerWidth < 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const rect = node.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width - 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5
@@ -235,22 +241,22 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-28 pb-16 md:pt-0 overflow-hidden"
+      className="hero-shell relative min-h-screen flex items-center pt-28 pb-16 md:pt-0 overflow-hidden"
     >
       {/* ── Skeleton Runner background canvas ── */}
       <SkeletonRunner />
 
       {/* Background Glow (kept on top of canvas) */}
       <div className="absolute inset-0 pointer-events-none z-[1]">
-        <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-accent/5 blur-3xl" />
+        <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-accent/5 blur-3xl animate-pulse-soft" />
         <div className="absolute bottom-20 right-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-14 md:gap-8 items-center">
         {/* Left Side */}
         <div className="order-2 md:order-1">
-          <p className="opacity-0 animate-fadeUp text-[13px] font-medium uppercase tracking-[0.18em] text-accent mb-3">
-            Hello, I'm
+          <p className="opacity-0 animate-fadeUp text-[13px] font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            <span className="mr-2 inline-block h-px w-8 align-middle bg-accent" />Hello, I’m
           </p>
 
           <h1 className="opacity-0 animate-fadeUp [animation-delay:90ms] font-display text-[clamp(40px,7vw,76px)] font-extrabold leading-[1.02] tracking-tight text-ink">
@@ -258,14 +264,22 @@ export default function Hero() {
           </h1>
 
           {/* Internship Badge */}
-          <div className="opacity-0 animate-fadeUp mb-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
-              <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+          <div className="opacity-0 animate-fadeUp mb-5 mt-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-accent shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-accent-secondary animate-pulse" />
               Open to Internships
             </span>
           </div>
 
-          <p className="opacity-0 animate-fadeUp [animation-delay:180ms] mt-5 text-[clamp(17px,2vw,21px)] font-medium text-ink/80 max-w-md">
+          <div className="opacity-0 animate-fadeUp [animation-delay:180ms] mt-5 min-h-[3.5rem] max-w-xl">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate">Building with curiosity and care</p>
+            <p className="mt-1 font-display text-[clamp(22px,3vw,34px)] font-semibold leading-tight tracking-tight text-accent">
+              <span key={roleIndex} className="role-swap">{roles[roleIndex]}</span>
+              <span className="ml-1 text-accent-secondary" aria-hidden="true">.</span>
+            </p>
+          </div>
+
+          <p className="opacity-0 animate-fadeUp [animation-delay:220ms] mt-3 text-[clamp(16px,1.8vw,19px)] font-medium text-ink/80 max-w-lg">
             {profile.headline}
           </p>
 
@@ -278,7 +292,7 @@ export default function Hero() {
             <a
               href={profile.resumeUrl}
               download
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[14px] font-semibold text-white transition-all hover:-translate-y-1 hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-[14px] font-semibold text-white shadow-lg shadow-accent/15 transition-all hover:-translate-y-1 hover:bg-accent-dark hover:shadow-xl"
             >
               <Download size={15} strokeWidth={2} />
               Download Resume
@@ -286,7 +300,7 @@ export default function Hero() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[14px] font-semibold text-ink transition-all hover:-translate-y-1 hover:border-ink"
+              className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/70 px-6 py-3.5 text-[14px] font-semibold text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-white"
             >
               View Projects
             </a>
@@ -303,18 +317,18 @@ export default function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub profile"
-              className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all hover:-translate-y-1 hover:border-ink hover:bg-mist"
+              className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white/60 text-ink transition-all hover:-translate-y-1 hover:border-accent hover:bg-accent-tint hover:text-accent"
             >
               <Github size={18} strokeWidth={1.8} />
             </a>
           </div>
 
           {/* Stats */}
-          <div className="mt-10 flex flex-wrap gap-8">
+          <div className="mt-10 flex flex-wrap gap-0 overflow-hidden rounded-2xl border border-line/80 bg-white/60 shadow-sm">
             {[['4+', 'Projects'], ['300+', 'Problems Solved'], ['3+', 'Tech Stacks']].map(([n, l]) => (
-              <div key={l}>
-                <p className="text-2xl font-bold text-ink">{n}</p>
-                <p className="text-sm text-slate">{l}</p>
+              <div key={l} className="min-w-[112px] flex-1 border-r border-line/70 px-4 py-4 last:border-r-0 sm:px-5">
+                <p className="font-display text-2xl font-bold tracking-tight text-accent">{n}</p>
+                <p className="mt-0.5 text-xs text-slate">{l}</p>
               </div>
             ))}
           </div>
@@ -322,7 +336,7 @@ export default function Hero() {
           {/* Learning Chips */}
           <div className="mt-6 flex flex-wrap gap-2">
             {['React', 'Java', 'Oracle SQL'].map(tag => (
-              <span key={tag} className="rounded-full bg-mist px-3 py-1 text-sm text-ink">
+            <span key={tag} className="rounded-full border border-line/80 bg-white/60 px-3 py-1 text-xs font-medium text-ink/70">
                 {tag}
               </span>
             ))}
@@ -338,16 +352,16 @@ export default function Hero() {
             onMouseLeave={handleMouseLeave}
           >
             {/* Floating Tech Icons */}
-            <div className="absolute -top-4 left-10 z-20 rounded-full bg-white p-3 shadow-lg">
+            <div className="tech-float absolute -top-4 left-10 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
               <FaReact size={22} />
             </div>
-            <div className="absolute top-24 -left-6 z-20 rounded-full bg-white p-3 shadow-lg">
+            <div className="tech-float [animation-delay:500ms] absolute top-24 -left-6 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
               <FaJava size={22} />
             </div>
-            <div className="absolute bottom-16 -left-8 z-20 rounded-full bg-white p-3 shadow-lg">
+            <div className="tech-float [animation-delay:900ms] absolute bottom-16 -left-8 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
               <FaJsSquare size={22} />
             </div>
-            <div className="absolute top-20 -right-6 z-20 rounded-full bg-white p-3 shadow-lg">
+            <div className="tech-float [animation-delay:1300ms] absolute top-20 -right-6 z-20 rounded-2xl border border-white bg-white/90 p-3.5 shadow-xl backdrop-blur-sm">
               <FaGithub size={22} />
             </div>
 
@@ -359,8 +373,8 @@ export default function Hero() {
               className="relative h-[280px] w-[280px] md:h-[360px] md:w-[360px] transition-transform duration-300 ease-out will-change-transform"
               style={{
                 borderRadius: '38% 62% 63% 37% / 41% 44% 56% 59%',
-                background: 'linear-gradient(155deg, #F8FAFC 0%, #FFFFFF 60%)',
-                boxShadow: '0 30px 60px -15px rgba(17,17,17,0.18), 0 0 0 1px rgba(17,17,17,0.04)',
+                background: 'linear-gradient(145deg, #CCFBF1 0%, #FFFFFF 54%, #E9F4EE 100%)',
+                boxShadow: '0 36px 90px -32px rgba(15,118,110,0.30), 0 0 0 1px rgba(15,118,110,0.09)',
               }}
             >
               <div
@@ -395,7 +409,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="hidden md:flex animate-bounce absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-10 items-center justify-center rounded-full border border-line text-slate transition-colors hover:border-accent-secondary hover:text-accent"
+        className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 h-10 w-10 items-center justify-center rounded-full border border-line bg-white/70 text-slate transition-all hover:-translate-y-1 hover:border-accent-secondary hover:text-accent"
       >
         <ArrowDown size={16} strokeWidth={1.8} />
       </a>

@@ -6,8 +6,9 @@ export default {
       colors: {
         ink: '#111111',
         paper: '#FFFFFF',
-        mist: '#F8FAFC',
-        line: '#E7E7E7',
+        cream: '#FAF9F5',
+        mist: '#F2F6F2',
+        line: '#DCE7E2',
         slate: {
           DEFAULT: '#6B6B6B',
         },
@@ -38,11 +39,21 @@ export default {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
+        pulseSoft: {
+          '0%, 100%': { opacity: '0.55', transform: 'scale(0.96)' },
+          '50%': { opacity: '0.9', transform: 'scale(1.04)' },
+        },
+        roleSwap: {
+          '0%': { opacity: '0', transform: 'translateY(7px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         float: 'float 7s ease-in-out infinite',
         fadeUp: 'fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         fadeIn: 'fadeIn 0.8s ease forwards',
+        'pulse-soft': 'pulseSoft 8s ease-in-out infinite',
+        'role-swap': 'roleSwap 450ms cubic-bezier(0.16,1,0.3,1) both',
       },
     },
   },

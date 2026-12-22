@@ -4,7 +4,7 @@ import { skills } from "../data/content";
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-28 md:py-36">
+    <section id="skills" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Reveal>
           <SectionHeading
@@ -13,8 +13,15 @@ export default function Skills() {
           />
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-          {skills.map((skill, i) => {
+        {[
+          { title: 'Languages & foundations', names: ['Java', 'C', 'Python', 'JavaScript'] },
+          { title: 'Web & app development', names: ['HTML', 'CSS', 'React', 'Dart', 'Flutter'] },
+          { title: 'Tools & platforms', names: ['Oracle', 'GitHub', 'Vercel', 'Canva'] },
+        ].map((group) => (
+        <div key={group.title} className="mt-10 first:mt-12">
+          <h3 className="mb-4 flex items-center gap-3 text-sm font-semibold text-ink/75"><span className="h-px w-7 bg-accent-secondary" />{group.title}</h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {skills.filter((skill) => group.names.includes(skill.name)).map((skill, i) => {
             const Icon = skill.icon;
 
             return (
@@ -22,11 +29,8 @@ export default function Skills() {
                 <div
                   className="
                     group
-                    rounded-2xl
-                    border
-                    border-line
-                    bg-white
-                    p-6
+                    surface-card interactive-card
+                    p-5 sm:p-6
                     flex
                     flex-col
                     items-center
@@ -34,9 +38,7 @@ export default function Skills() {
                     gap-4
                     transition-all
                     duration-300
-                    hover:-translate-y-2
-                    hover:border-accent-secondary
-                    hover:shadow-xl
+                    hover:-translate-y-1
                   "
                 >
                   <div
@@ -67,7 +69,9 @@ export default function Skills() {
               </Reveal>
             );
           })}
+          </div>
         </div>
+        ))}
       </div>
     </section>
   );

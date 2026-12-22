@@ -90,7 +90,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-28 md:py-36 bg-mist">
+    <section id="contact" className="section-wash py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <Reveal>
           <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-accent mb-3">
@@ -101,7 +101,7 @@ export default function Contact() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-12">
+        <div className="mt-12 grid grid-cols-1 items-start gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
           <Reveal delay={100}>
             <div className="space-y-5">
               <ContactRow icon={MapPin} label="Location" value={profile.location} />
@@ -113,7 +113,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={180}>
-            <form onSubmit={handleSubmit} className="rounded-2xl bg-white border border-line p-6 md:p-8 space-y-5">
+            <form onSubmit={handleSubmit} className="surface-card space-y-5 p-6 md:p-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <Field label="Name" id="name" placeholder="Your name" />
                 <Field label="Email" id="email" type="email" placeholder="you@example.com" />
@@ -148,6 +148,9 @@ export default function Contact() {
                       : 'Send Message'}
                 {status === 'idle' && <Send size={15} strokeWidth={2} />}
               </button>
+              <p role="status" aria-live="polite" className={`min-h-5 text-sm font-medium ${status === 'error' ? 'text-red-700' : status === 'sent' ? 'text-accent' : 'text-slate'}`}>
+                {status === 'sent' ? 'Thanks for reaching out. Your message was sent.' : status === 'error' ? 'Your message could not be sent. Please try again.' : status === 'sending' ? 'Sending your message…' : ''}
+              </p>
             </form>
           </Reveal>
         </div>
@@ -158,8 +161,8 @@ export default function Contact() {
 
 function ContactRow({ icon: Icon, label, value, href }) {
   const content = (
-    <div className="flex items-center gap-4 rounded-2xl bg-white border border-line p-5 transition-colors hover:border-accent-secondary">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
+    <div className="interactive-card flex items-center gap-4 rounded-2xl border border-white bg-white/75 p-5 shadow-sm backdrop-blur">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-tint text-accent">
         <Icon size={17} strokeWidth={1.8} />
       </span>
       <div>
@@ -188,7 +191,7 @@ function Field({ label, id, type = 'text', placeholder }) {
         type={type}
         required
         placeholder={placeholder}
-        className="w-full rounded-xl border border-line bg-mist/40 px-4 py-3 text-[15px] text-ink
+        className="w-full rounded-xl border border-line bg-mist/55 px-4 py-3 text-[15px] text-ink transition-shadow focus:shadow-[0_0_0_4px_rgba(20,184,166,.10)]
                    placeholder:text-slate/70 outline-none transition-colors focus:border-accent focus:bg-white"
       />
     </div>

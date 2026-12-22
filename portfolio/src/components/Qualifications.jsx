@@ -8,7 +8,7 @@ export default function Qualifications() {
   const [tab, setTab] = useState('education')
 
   return (
-    <section id="qualifications" className="py-28 md:py-36 bg-mist">
+    <section id="qualifications" className="section-wash py-24 md:py-32">
       <div className="mx-auto max-w-4xl px-6 md:px-10">
         <Reveal>
           <SectionHeading eyebrow="Background" title="Qualifications" align="center" />
@@ -16,7 +16,7 @@ export default function Qualifications() {
 
         <Reveal delay={100}>
           <div className="mt-10 flex justify-center">
-            <div className="inline-flex rounded-full border border-line bg-white p-1">
+            <div className="inline-flex rounded-full border border-white bg-white/80 p-1.5 shadow-sm backdrop-blur">
               <button
                 onClick={() => setTab('education')}
                 className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors duration-300
@@ -46,7 +46,7 @@ export default function Qualifications() {
               ? education.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl bg-white border border-line p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                    className="surface-card interactive-card flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
                       <p className="font-semibold text-ink text-[16px]">{item.title}</p>
@@ -65,7 +65,7 @@ export default function Qualifications() {
               : experience.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-2xl bg-white border border-line p-6"
+                    className="surface-card interactive-card p-6"
                   >
                     <p className="font-semibold text-ink text-[16px]">{item.title}</p>
                     <p className="text-[14px] text-slate mt-1.5 leading-relaxed">{item.detail}</p>

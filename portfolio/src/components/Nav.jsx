@@ -38,7 +38,8 @@ export default function Nav() {
 
   const handleClick = (id) => (e) => {
     e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    document.getElementById(id)?.scrollIntoView({ behavior })
   }
 
   return (
@@ -58,7 +59,8 @@ export default function Nav() {
               key={item.id}
               href={`#${item.id}`}
               onClick={handleClick(item.id)}
-              className="group relative flex items-center justify-end"
+              aria-current={isActive ? 'location' : undefined}
+              className="group relative flex items-center justify-end rounded-full focus-visible:outline-none"
             >
               <span
                 className="mr-2 max-w-0 overflow-hidden whitespace-nowrap text-[13px] font-medium text-ink
@@ -97,7 +99,8 @@ export default function Nav() {
               href={`#${item.id}`}
               onClick={handleClick(item.id)}
               aria-label={item.label}
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors
+              aria-current={isActive ? 'location' : undefined}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-0.5
                 ${isActive ? 'bg-accent text-white' : 'text-slate'}`}
             >
               <Icon size={16} strokeWidth={1.8} />

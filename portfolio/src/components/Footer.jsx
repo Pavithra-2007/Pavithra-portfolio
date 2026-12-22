@@ -4,10 +4,10 @@ import { profile } from '../data/content'
 const year = new Date().getFullYear()
 
 export default function Footer() {
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
   return (
-    <footer className="relative border-t border-line">
+    <footer className="relative border-t border-line bg-white/40">
       <div className="mx-auto max-w-6xl px-6 md:px-10 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-12">
           <div>
