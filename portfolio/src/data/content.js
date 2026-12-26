@@ -118,6 +118,15 @@ export const experience = [
 
 export const projects = [
   {
+    title: 'DSA Tracker',
+    image: '/dsa-tracker.png',
+    description:
+      'A placement preparation dashboard that syncs LeetCode progress and brings problem tracking, revision schedules, topic analytics and streaks into one workspace.',
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT'],
+    github: 'https://github.com/Pavithra-2007/dsatracker',
+    demo: 'https://dsatracker-omega.vercel.app/',
+  },
+  {
     title: 'AI Resume Analyzer',
     image:'/ai-resume.png',
     description:
@@ -191,6 +200,19 @@ export const certificates = [
     year: '2025',
     image: '/certificates/simulink-onramp.png',
     url: '/certificates/simulink-onramp.pdf',
+  },
+  {
+    title: 'Privacy and Security in Online Social Media',
+    issuer: 'NPTEL',
+    year: '2026',
+    image: '/certificates/nptel-online-social-media.png',
+    url: '/certificates/nptel-online-social-media.pdf',
+  },
+  {
+    title: 'AWS Certified Solutions Architect - Associate',
+    issuer: 'AWS',
+    year: '2026',
+    image: '/certificates/aws-training-certification.png',
   },
 ]
 
