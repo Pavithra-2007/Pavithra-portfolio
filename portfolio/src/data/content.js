@@ -185,21 +185,18 @@ export const certificates = [
     issuer: 'MathWorks',
     year: '2025',
     image: '/certificates/matlab-onramp.png',
-    url: '/certificates/matlab-onramp.pdf',
   },
   {
     title: 'Calculations with Vectors and Matrices',
     issuer: 'MathWorks',
     year: '2025',
     image: '/certificates/vectors-and-matrices.png',
-    url: '/certificates/vectors-and-matrices.pdf',
   },
   {
     title: 'Simulink Onramp',
     issuer: 'MathWorks',
     year: '2025',
     image: '/certificates/simulink-onramp.png',
-    url: '/certificates/simulink-onramp.pdf',
   },
   {
     title: 'Privacy and Security in Online Social Media',
